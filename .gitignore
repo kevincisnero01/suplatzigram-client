@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local dev launchers (not for git)
+scripts/start-dev.js
+scripts/start-dev-windows.ps1
+scripts/stop-dev.js

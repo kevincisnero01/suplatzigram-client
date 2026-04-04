@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "dev:all": "node scripts/start-dev.js --supabaseDir \"C:\\Users\\kevin\\Documents\\GitHub\\supabase\\suplatzigram-server\" --clientDir \"C:\\Users\\kevin\\Documents\\GitHub\\suplatzigram-client\"",
-    "dev:windows": "powershell -ExecutionPolicy Bypass -File scripts/start-dev-windows.ps1"
+    "dev:windows": "powershell -ExecutionPolicy Bypass -File scripts/start-dev-windows.ps1",
+    "stop:all": "node scripts/stop-dev.js --supabaseDir \"C:\\Users\\kevin\\Documents\\GitHub\\supabase\\suplatzigram-server\" --clientDir \"C:\\Users\\kevin\\Documents\\GitHub\\suplatzigram-client\""
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.101.1",
