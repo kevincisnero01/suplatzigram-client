@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dev:all": "node scripts/start-dev.js --supabaseDir \"C:\\Users\\kevin\\Documents\\GitHub\\supabase\\suplatzigram-server\" --clientDir \"C:\\Users\\kevin\\Documents\\GitHub\\suplatzigram-client\"",
+    "dev:windows": "powershell -ExecutionPolicy Bypass -File scripts/start-dev-windows.ps1"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.101.1",
     "next": "16.0.6",
     "react": "19.2.0",
     "react-dom": "19.2.0"
