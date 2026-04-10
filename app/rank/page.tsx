@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { getTimeAgo } from "../utils/time";
-import { posts, type Post } from "../mocks/posts";
+// import { type Post } from "../mocks/posts";
+
 import { supabase } from "../utils/client";
 
 function HeartIcon() {
@@ -68,7 +69,7 @@ function Modal({
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-semibold text-foreground">{post.user.username || "Usuario por Defecto"}</span>
+            <span className="font-semibold text-foreground">{post.user?.username || "Usuario por Defecto"}</span>
             <span className="text-xs text-foreground/50">{getTimeAgo(post.created_at || new Date())}</span>
           </div>
         </div>
@@ -77,7 +78,7 @@ function Modal({
         <div className="relative w-full aspect-square">
           <Image
             src={post.image_url}
-            alt={`Post de ${post.user.username || "Usuario por Defecto"}`}
+            alt={`Post de ${post.user?.username || "Usuario por Defecto"}`}
             fill
             className="object-cover"
             unoptimized
@@ -93,7 +94,7 @@ function Modal({
             </span>
           </div>
           <p className="mt-2 text-foreground">
-            <span className="font-semibold">{post.user.username || "Usuario por Defecto"}</span>{" "}
+            <span className="font-semibold">{post.user?.username || "Usuario por Defecto"}</span>{" "}
             <span className="text-foreground/80">{post.caption}</span>
           </p>
         </div>
@@ -108,7 +109,7 @@ export default function RankPage() {
 
   const [posts, setPosts] = useState<Post[]>([]);
 
- useEffect(() => {
+  useEffect(() => {
     const fetchPosts = async () => {
       const { data, error } = await supabase
         .from("posts")
